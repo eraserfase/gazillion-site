@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLAPBOX - Gazillion Industries</title>
+<meta name="description" content="SLAPBOX, sampler and sequencer for iPhone.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://gazillionindustries.com/slapbox/list/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Archivo+Black&display=swap">
+<style>
+:root{
+  --ink:#080610; --ground:#150f1c; --card:#17101f;
+  --gold:#ffbe1a; --chalk:#ffffff; --soft:#b9b0c4;
+  --body:Archivo,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  --display:"Archivo Black","Arial Black",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--ink); color:var(--chalk);
+     font-family:var(--body); line-height:1.62; font-size:17px}
+.wrap{max-width:44rem; margin:0 auto; padding:56px 22px 96px}
+h1{font-family:var(--display); color:var(--gold); font-size:clamp(28px,5vw,44px);
+   line-height:1.05; letter-spacing:-.01em; margin:0 0 6px}
+.sub{color:var(--soft); margin:0 0 40px}
+p{color:#ded7e6}
+form{display:flex; gap:10px; margin:18px 0 0}
+input{flex:1; min-width:0; font:inherit; font-size:16px; color:var(--chalk); background:var(--card);
+      border:1px solid #2b2038; border-radius:12px; padding:13px 16px}
+input:focus{outline:2px solid var(--gold); outline-offset:1px}
+button{font-family:var(--display); font-size:16px; color:var(--ink); background:var(--gold);
+       border:0; border-radius:12px; padding:0 22px; cursor:pointer}
+button:disabled{opacity:.6; cursor:default}
+.hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+.done{font-family:var(--display); color:var(--gold); margin:18px 0 0}
+.err{color:#ff8a8a; font-size:15px; margin:10px 0 0}
+[hidden]{display:none!important}
+.back{display:inline-block; margin-top:44px; color:var(--soft); text-decoration:none;
+      border-bottom:1px solid #2b2038; padding-bottom:2px}
+.back:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>SLAPBOX</h1>
+<p class="sub">SAMPLER AND SEQUENCER FOR IPHONE</p>
+
+<p id="ask">WE'LL LET U KNOW AS SOON AS IT'S ON THE APP STORE</p>
+<form id="f" novalidate>
+  <label class="hp" aria-hidden="true">leave empty <input name="hp" tabindex="-1" autocomplete="off"></label>
+  <input id="email" type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-labelledby="ask">
+  <button type="submit">bet</button>
+</form>
+<p class="done" id="done" hidden>YOU'RE ON THE LIST</p>
+<p class="err" id="err" hidden>that didn't go through, try again</p>
+
+<a class="back" href="/">&larr; gazillionindustries.com</a>
+
+</div>
+<script>
+const f=document.getElementById("f"),err=document.getElementById("err");
+f.addEventListener("submit",async e=>{
+  e.preventDefault();err.hidden=true;
+  const email=f.email.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent="that email doesn't look right";err.hidden=false;return}
+  const b=f.querySelector("button");b.disabled=true;
+  try{
+    const r=await fetch("https://gz-waitlist.kit-relay.workers.dev/join",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({list:"slapbox",email,hp:f.hp.value})});
+    if(!r.ok)throw 0;
+    f.hidden=true;document.getElementById("ask").hidden=true;document.getElementById("done").hidden=false;
+  }catch(_){err.textContent="that didn't go through, try again";err.hidden=false;b.disabled=false}
+});
+</script>
+</body>
+</html>
