@@ -16,7 +16,11 @@
     smplutility: {name:'SMPLUTILITY', slug:'smplutility', price:0},
     // The WINO WILLY X GAZILLION pack series (20 Nov 2026): one key, every pack's two listings
     // (wino-pack-N-deluxe $19, wino-pack-N-free $0) and the free Drum Breaks (wino-breaks).
-    wino: {name:'WINO WILLY X GAZILLION', slug:/^wino-[a-z0-9-]+$/, price:function(s){return /-deluxe$/.test(s) ? 19 : 0;}}
+    wino: {name:'WINO WILLY X GAZILLION', slug:/^wino-[a-z0-9-]+$/, price:function(s){return /-deluxe$/.test(s) ? 19 : 0;}},
+    // Apps sold on the App Store (12 Dec 2026): the buy click is a link to apps.apple.com/.../id<app>.
+    // Prices as App Store Connect / the App Store lookup read them that day: SLAPBOX free, CHORDEA $9.99.
+    slapbox: {name:'SLAPBOX', app:'6841864470', price:0},
+    chordea: {name:'CHORDEA', app:'6757318321', price:9.99}
   };
   var item = products[product];
   if (!item) return;
@@ -36,7 +40,8 @@
     if (!link) return;
     try {
       var url = new URL(link.href, location.href);
-      if (url.protocol !== 'https:' || url.hostname !== 'gazillionindustries.gumroad.com' || !(item.slug instanceof RegExp ? url.pathname.indexOf('/l/') === 0 && item.slug.test(url.pathname.slice(3)) : url.pathname === '/l/' + item.slug)) return;
+      var appLink = !!item.app && url.protocol === 'https:' && url.hostname === 'apps.apple.com' && new RegExp('/id' + item.app + '/?$').test(url.pathname);
+      if (!appLink && (url.protocol !== 'https:' || url.hostname !== 'gazillionindustries.gumroad.com' || !(item.slug instanceof RegExp ? url.pathname.indexOf('/l/') === 0 && item.slug.test(url.pathname.slice(3)) : url.pathname === '/l/' + item.slug))) return;
       var price = typeof item.price === 'function' ? item.price(url.pathname.slice(3)) : item.price;
       var position = link.dataset.pos || (link.closest('.paymarks') ? 'pay_wallet' : 'unknown');
       window.GZ_ATTR?.mark('buy', product);

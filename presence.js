@@ -4,7 +4,7 @@
   'use strict';
   if(!/^(www\.)?gazillionindustries\.com$/i.test(location.hostname)) return;
   var script=document.currentScript, product=script && script.dataset.product;
-  if(!/^(store|drugs|f12|skruu|tripleog|beefy|journeyman|winnetka|bendo|smplutility|wino)$/.test(product || '')) return;
+  if(!/^(store|drugs|f12|skruu|tripleog|beefy|journeyman|winnetka|bendo|smplutility|wino|slapbox|chordea)$/.test(product || '')) return;
   var endpoint=script && script.dataset.endpoint;
   // No arbitrary destination, credentials, or query string from configuration.
   if(endpoint!=='https://board.gazillionindustries.com/presence/collect') endpoint='';
@@ -12,7 +12,7 @@
   var version='presence-direct-20261011', directPending='';
   // The storefront's cart rides its own lease (Tony, 11 Oct 2026: track cart adds on live traffic).
   // It is the product keys only, so a closed or expired tab empties the board's IN CART with it.
-  var cart=[], KEYS=/^(drugs|f12|skruu|tripleog|beefy|journeyman|winnetka|bendo|smplutility|wino)$/;
+  var cart=[], KEYS=/^(drugs|f12|skruu|tripleog|beefy|journeyman|winnetka|bendo|smplutility|wino|slapbox|chordea)$/;
   function nonce(){
     var bytes=new Uint8Array(6);crypto.getRandomValues(bytes);
     return Array.from(bytes,function(b){return b.toString(16).padStart(2,'0');}).join('');
@@ -45,7 +45,7 @@
     (window.GZTraffic || window.umami).track(kind+'_'+product+'_'+period+'_'+(ad?'a':'o'));
   }
   function checkoutClick(target){
-    if(endpoint && /^(drugs|f12|skruu|tripleog|beefy|journeyman|winnetka|bendo|smplutility|wino)$/.test(target || '')) direct('buy',target);
+    if(endpoint && /^(drugs|f12|skruu|tripleog|beefy|journeyman|winnetka|bendo|smplutility|wino|slapbox|chordea)$/.test(target || '')) direct('buy',target);
   }
   function beat(){
     if(away || document.visibilityState==='hidden' || !available()) return;
@@ -77,9 +77,11 @@
   window.addEventListener('pagehide',function(){away=true;leave();});
   window.addEventListener('pageshow',function(){away=false;beat();});
   if(endpoint){
+    // App Store apps by their App Store id (12 Dec 2026): a link to apps.apple.com/.../id<n> is that app's buy click
+    var appProducts={'6841864470':'slapbox','6757318321':'chordea','6817808366':'winnetka','6816233483':'tripleog'};
     var checkoutProducts={drugs:'drugs',spcjdr:'drugs',f12:'f12','f12-plugin-only':'f12',
       kzfirr:'f12',iyhfta:'f12',skruu:'skruu',bfxzea:'skruu',tripleog:'tripleog',
-      aslssg:'tripleog',beefy:'beefy',xelfo:'beefy',journeyman:'journeyman',azusy:'journeyman',winnetka:'winnetka',xhovtp:'winnetka',bendo:'bendo',fvufr:'bendo',smplutility:'smplutility',aqklgn:'smplutility','wino-pack-1-deluxe':'wino','wino-pack-1-free':'wino','wino-breaks':'wino',fbtucy:'wino',ixtxsj:'wino',qeutge:'wino'};
+      aslssg:'tripleog',beefy:'beefy',xelfo:'beefy',journeyman:'journeyman',azusy:'journeyman',winnetka:'winnetka',xhovtp:'winnetka',bendo:'bendo',fvufr:'bendo',smplutility:'smplutility',aqklgn:'smplutility','wino-pack-1-deluxe':'wino','wino-pack-1-free':'wino','wino-breaks':'wino',fbtucy:'wino',ixtxsj:'wino',qeutge:'wino',slapbox:'slapbox',chordea:'chordea'};
     function buy(e){
       if(e.type==='auxclick' && e.button!==1 || e.type==='click' && e.button>0) return;
       var a=e.target && e.target.closest && e.target.closest('a[href]');
@@ -89,6 +91,9 @@
         var t=m && (checkoutProducts[m[1]] || (/^wino-/.test(m[1]) ? 'wino' : ''));
         if(u.protocol==='https:' && u.hostname==='gazillionindustries.gumroad.com' && t)
           checkoutClick(t);
+        // an App Store link is its app's buy click (12 Dec 2026): apps.apple.com/.../id<n>
+        else if(u.protocol==='https:' && u.hostname==='apps.apple.com' && (m=u.pathname.match(/\/id(\d+)\/?$/)) && appProducts[m[1]])
+          checkoutClick(appProducts[m[1]]);
       } catch(e){}
     }
     document.addEventListener('click',buy,true);
