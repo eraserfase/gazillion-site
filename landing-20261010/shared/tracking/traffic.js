@@ -10,8 +10,6 @@
   var ENDPOINT = 'https://board.gazillionindustries.com/presence/collect';
   var WEBSITE = 'ed71399d-1069-4354-abbf-73dc311e5bc3', GA = 'G-2ZY2T73BLK';
   var productByListing = {spcjdr:'drugs',kzfirr:'f12',iyhfta:'f12',bfxzea:'skruu',aslssg:'tripleog',xelfo:'beefy',journeyman:'journeyman',azusy:'journeyman',winnetka:'winnetka',xhovtp:'winnetka',bendo:'bendo',fvufr:'bendo',smplutility:'smplutility',aqklgn:'smplutility','wino-pack-1-deluxe':'wino','wino-pack-1-free':'wino','wino-breaks':'wino',fbtucy:'wino',ixtxsj:'wino',qeutge:'wino',slapbox:'slapbox',chordea:'chordea'};
-  // App Store apps by their App Store id (12 Dec 2026): a link to apps.apple.com/.../id<n> is that app's buy click
-  var productByApp = {'6841864470':'slapbox','6757318321':'chordea','6817808366':'winnetka','6816233483':'tripleog'};
   var productBySlug = {drugs:'drugs',spcjdr:'drugs',f12:'f12','f12-plugin-only':'f12',kzfirr:'f12',iyhfta:'f12',skruu:'skruu',bfxzea:'skruu',tripleog:'tripleog',aslssg:'tripleog',beefy:'beefy',xelfo:'beefy',journeyman:'journeyman',azusy:'journeyman',winnetka:'winnetka',xhovtp:'winnetka',bendo:'bendo',fvufr:'bendo',smplutility:'smplutility',aqklgn:'smplutility','wino-pack-1-deluxe':'wino','wino-pack-1-free':'wino','wino-breaks':'wino',fbtucy:'wino',ixtxsj:'wino',qeutge:'wino',slapbox:'slapbox',chordea:'chordea'};
   var pageId = nonce(), gaClient = '', lastBridge = '', started = false;
   var queue = [], busy = 0, retryTimer = null, nativeSession = null, cloudPageviewSent = false;
@@ -181,7 +179,6 @@
       if (u.protocol==='https:' && u.hostname==='gazillionindustries.gumroad.com' && target) {
         checkoutClick(target);
       }
-      else if (u.protocol==='https:' && u.hostname==='apps.apple.com' && (m=u.pathname.match(/\/id(\d+)\/?$/)) && productByApp[m[1]]) checkoutClick(productByApp[m[1]]);
     } catch (_) {}
   }
   document.addEventListener('click',buy,true);document.addEventListener('auxclick',buy,true);
